@@ -202,6 +202,7 @@ class TextEntryCell extends StatefulWidget {
     this.hintText = 'none',
     this.icons,
     this.padding = const EdgeInsets.symmetric(horizontal: spacing),
+    this.highlight = false,
   });
 
   final String value;
@@ -209,6 +210,7 @@ class TextEntryCell extends StatefulWidget {
   final String hintText;
   final List<Widget>? icons;
   final EdgeInsets padding;
+  final bool highlight;
 
   @override
   State<TextEntryCell> createState() => _TextEntryCellState();
@@ -246,8 +248,11 @@ class _TextEntryCellState extends State<TextEntryCell> {
 
   @override
   Widget build(BuildContext context) {
-    final TextStyle textStyle = DefaultTextStyle.of(context).style;
-    return Padding(
+    TextStyle textStyle = DefaultTextStyle.of(context).style;
+    if (widget.highlight) {
+      textStyle = textStyle.copyWith(color: Colors.black);
+    }
+    Widget result = Padding(
       padding: widget.padding,
       child: ConstrainedBox(
         constraints: BoxConstraints(minWidth: DefaultTextStyle.of(context).style.fontSize! * 4.0),
@@ -269,6 +274,10 @@ class _TextEntryCellState extends State<TextEntryCell> {
         ),
       ),
     );
+    if (widget.highlight) {
+      result = ColoredBox(color: Colors.yellow, child: result);
+    }
+    return result;
   }
 }
 

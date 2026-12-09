@@ -133,7 +133,7 @@ class AwardScriptEditor extends StatelessWidget {
                           message: entry.nominator,
                           child: Padding(
                             padding: const EdgeInsets.symmetric(horizontal: spacing / 4.0),
-                            child: Icon(
+                            child: Icon( // TODO: highlight if necessary
                               Symbols.people,
                               size: DefaultTextStyle.of(context).style.fontSize,
                               color: foregroundColor,

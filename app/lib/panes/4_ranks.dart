@@ -291,7 +291,7 @@ class RankTables extends StatelessWidget {
                           children: [
                             const Cell(Text('Rank ✎_', style: bold), prototype: Text('000')),
                             Cell(Text('#', style: bold), prototype: Text('${competition.teamsView.last.number} $aliasPrototype$iconsPrototype')), // longest team number plus icon(s)
-                            if (includeNominatorColumn) const Cell(Text('Nominator ✎_', style: bold), prototype: Text('Autonominated')),
+                            if (includeNominatorColumn) const Cell(Text('Nominator ✎_', style: bold), prototype: Text(autonominated)),
                             if (includeCommentsColumn) const Cell(Text('Comments ✎_', style: bold), prototype: Text('This is a medium-length comment.')),
                             TableCell(
                               verticalAlignment: TableCellVerticalAlignment.middle,
@@ -323,7 +323,7 @@ class RankTables extends StatelessWidget {
                                     if (entry.nominator.isNotEmpty && !includeNominatorColumn)
                                       Tooltip(
                                         message: entry.nominator,
-                                        child: Icon(
+                                        child: Icon( // TODO: highlight if necessary
                                           Symbols.people,
                                           size: DefaultTextStyle.of(context).style.fontSize,
                                           color: foregroundColor,
@@ -381,6 +381,7 @@ class RankTables extends StatelessWidget {
                                   onChanged: (String value) {
                                     entry.nominator = value;
                                   },
+                                  highlight: entry.nominator == competition.highlightedNominator,
                                 ),
                               if (includeCommentsColumn)
                                 ListenableBuilder(

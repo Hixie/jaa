@@ -450,7 +450,7 @@ class RankCell extends StatelessWidget {
           if (entry != null && entry!.nominator.isNotEmpty)
             Tooltip(
               message: entry!.nominator,
-              child: Icon(
+              child: Icon( // TODO: highlight if necessary
                 Symbols.people,
                 size: DefaultTextStyle.of(context).style.fontSize,
               ),

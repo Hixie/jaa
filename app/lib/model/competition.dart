@@ -632,6 +632,15 @@ class Competition extends ChangeNotifier {
     }
   }
 
+  String get highlightedNominator => _highlightedNominator;
+  String _highlightedNominator = autonominated;
+  set highlightedNominator(String value) {
+    if (value != _highlightedNominator) {
+      _highlightedNominator = value;
+      notifyListeners();
+    }
+  }
+
   int get expectedPitVisits => _expectedPitVisits;
   int _expectedPitVisits = 1;
   set expectedPitVisits(int value) {
@@ -1624,7 +1633,7 @@ class Competition extends ChangeNotifier {
   void _checkTeamForAutonominations(Team team, bool lateEntry) {
     for (Award award in _awards) {
       if (!team.shortlistsView.containsKey(award) && awardIsAutonominated(award, team)) {
-        addToShortlist(award, team, ShortlistEntry(nominator: 'Autonominated', lateEntry: lateEntry));
+        addToShortlist(award, team, ShortlistEntry(nominator: autonominated, lateEntry: lateEntry));
         // addToShortlist will call us re-entrantly, so end this iteration now.
         return;
       }
@@ -1961,6 +1970,8 @@ class Competition extends ChangeNotifier {
       switch (row[0]) {
         case 'event name':
           _eventName = row[1];
+        case 'highlighted nominator':
+          _highlightedNominator = row[1];
         case 'expected pit visits':
           int? value = row[1] is int ? row[1] : int.tryParse('${row[1]}', radix: 10);
           if (value == null || value < 1) {
@@ -2040,6 +2051,7 @@ class Competition extends ChangeNotifier {
   // it is NOT the default configuration on startup
   void _resetConfiguration() {
     _eventName = '';
+    _highlightedNominator = '';
     _expectedPitVisits = 1;
     _awardOrder = AwardOrder.categories;
     _showNominationComments = Show.none;
@@ -2067,6 +2079,7 @@ class Competition extends ChangeNotifier {
       'Value', // varies
     ]);
     data.add(['event name', _eventName]);
+    data.add(['highlighted nominator', _highlightedNominator]);
     data.add(['expected pit visits', _expectedPitVisits]);
     data.add([
       'award order',

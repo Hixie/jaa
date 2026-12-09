@@ -63,12 +63,16 @@ class _SetupPaneState extends State<SetupPane> {
   bool _teamEditor = false;
   bool _awardEditor = false;
   final TextEditingController _eventNameController = TextEditingController();
+  final TextEditingController _highlightedNominatorController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
     _eventNameController.addListener(() {
       widget.competition.eventName = _eventNameController.text;
+    });
+    _highlightedNominatorController.addListener(() {
+      widget.competition.highlightedNominator = _highlightedNominatorController.text;
     });
     widget.competition.addListener(_handleCompetitionChanged);
     _handleCompetitionChanged();
@@ -89,12 +93,16 @@ class _SetupPaneState extends State<SetupPane> {
       if (widget.competition.eventName != _eventNameController.text) {
         _eventNameController.text = widget.competition.eventName;
       }
+      if (widget.competition.highlightedNominator != _highlightedNominatorController.text) {
+        _highlightedNominatorController.text = widget.competition.highlightedNominator;
+      }
     });
   }
 
   @override
   void dispose() {
     _eventNameController.dispose();
+    _highlightedNominatorController.dispose();
     widget.competition.removeListener(_handleCompetitionChanged);
     super.dispose();
   }
@@ -464,22 +472,9 @@ class _SetupPaneState extends State<SetupPane> {
               ),
             ),
           ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(indent, spacing + indent, indent, spacing),
-          child: Material(
-            type: MaterialType.transparency,
-            child: TextField(
-              controller: _eventNameController,
-              decoration: const InputDecoration(
-                border: OutlineInputBorder(),
-                labelText: 'Event Name (optional)',
-              ),
-            ),
-          ),
-        ),
         ScrollableRegion(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(0, spacing, 0, indent),
+            padding: const EdgeInsets.fromLTRB(0, spacing + indent, 0, indent),
             child: Row(
               children: [
                 Text('Expected number of pit visits per team:'),
@@ -492,6 +487,33 @@ class _SetupPaneState extends State<SetupPane> {
                   },
                 ),
               ],
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(indent, spacing, indent, spacing),
+          child: Material(
+            type: MaterialType.transparency,
+            child: TextField(
+              controller: _eventNameController,
+              decoration: const InputDecoration(
+                border: OutlineInputBorder(),
+                labelText: 'Event Name (optional)',
+              ),
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(indent, spacing + indent, indent, spacing + indent),
+          child: Material(
+            type: MaterialType.transparency,
+            child: TextField(
+              controller: _highlightedNominatorController,
+              decoration: const InputDecoration(
+                border: OutlineInputBorder(),
+                labelText: 'Highlighted nominator (optional)',
+                helperText: 'Nominations with this nominator are highlighted bright yellow.',
+              ),
             ),
           ),
         ),
@@ -811,7 +833,7 @@ class _TeamEditorState extends State<TeamEditor> {
                     TextSpan(
                       text: '${award.spreadTheWealth != SpreadTheWealth.no ? '#${award.rank} ' : ''}'
                           '${award.name}'
-                          '${entry.nominator.isEmpty ? '' : ' (nominated by ${entry.nominator})'}'
+                          '${entry.nominator.isEmpty ? '' : ' (nominated by ${entry.nominator})'}' // TODO: highlight if necessary
                           '${entry.rank != null ? ' — rank ${entry.rank}' : ''}'
                           '${award.needsPortfolio && !_team!.hasPortfolio ? ' (invalid nomination; award requires portfolio!)' : ''}'
                           '${award.isInspire && _team!.inspireStatus == InspireStatus.ineligible

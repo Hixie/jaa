@@ -176,7 +176,7 @@ class ShortlistTables extends StatelessWidget {
                     TableRow(
                       children: [
                         Cell(Text('#', style: bold), prototype: Text('${competition.teamsView.last.number} $aliasPrototype$iconsPrototype')), // longest team number plus icon(s)
-                        const Cell(Text('Nominator ✎_', style: bold), prototype: Text('Autonominated')),
+                        const Cell(Text('Nominator ✎_', style: bold), prototype: Text(autonominated)),
                         if (includeCommentsColumn) const Cell(Text('Comments ✎_', style: bold), prototype: Text('This is a medium-length comment.')),
                         TableCell(
                           verticalAlignment: TableCellVerticalAlignment.middle,
@@ -222,6 +222,7 @@ class ShortlistTables extends StatelessWidget {
                               onChanged: (String value) {
                                 entry.nominator = value;
                               },
+                              highlight: entry.nominator == competition.highlightedNominator,
                               icons: !includeCommentsColumn && entry.comment.isNotEmpty
                                   ? [
                                       Tooltip(
