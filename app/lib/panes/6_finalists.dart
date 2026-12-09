@@ -1215,11 +1215,17 @@ class AutoAssignButton extends StatelessWidget {
         continue;
       }
     }
-    for (Award award in shortlists.keys) {
-      if ((shortlists[award]!.length >= place) && (shortlists[award]![place - 1].length > 1)) {
+    final Map<Award, List<Team>> candidatesByAward = <Award, List<Team>>{};
+    for (final MapEntry<Team, Set<Award>> entry in awardCandidates[place]!.entries) {
+      for (final Award award in entry.value) {
+        candidatesByAward.putIfAbsent(award, () => <Team>[]).add(entry.key);
+      }
+    }
+    for (final MapEntry<Award, List<Team>> entry in candidatesByAward.entries) {
+      if (entry.value.length > 1) {
         canAutoassign = false;
-        reasons.add((0, 'The ${award.name} award has ${shortlists[award]![place - 1].length} teams nominated for place $place.'));
-        continue;
+        final List<int> numbers = entry.value.map((Team team) => team.number).toList()..sort();
+        reasons.add((0, 'The ${entry.key.name} award has ${entry.value.length} teams tied for place $place (${numbers.map((int n) => '#$n').join(', ')}).'));
       }
     }
     Widget result = FilledButton.icon(
