@@ -6,6 +6,7 @@ import 'package:parchment/codecs.dart';
 import '../utils/constants.dart';
 import '../model/competition.dart';
 import '../widgets/awards.dart';
+import '../widgets/cells.dart';
 import '../widgets/widgets.dart';
 import '6_finalists.dart';
 
@@ -129,16 +130,11 @@ class AwardScriptEditor extends StatelessWidget {
                       ),
                       const Spacer(),
                       if (entry != null && entry.nominator.isNotEmpty)
-                        Tooltip(
-                          message: entry.nominator,
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: spacing / 4.0),
-                            child: Icon( // TODO: highlight if necessary
-                              Symbols.people,
-                              size: DefaultTextStyle.of(context).style.fontSize,
-                              color: foregroundColor,
-                            ),
-                          ),
+                        NominatorIcon(
+                          nominator: entry.nominator,
+                          highlightedNominator: competition.highlightedNominator,
+                          color: foregroundColor,
+                          padding: const EdgeInsets.symmetric(horizontal: spacing / 4.0),
                         ),
                       if (entry != null && entry.comment.isNotEmpty)
                         Tooltip(

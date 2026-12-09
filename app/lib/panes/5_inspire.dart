@@ -391,6 +391,7 @@ class _InspirePaneState extends State<InspirePane> {
                                         for (final Award award in awards)
                                           RankCell(
                                             entry: widget.competition.shortlistsView[award]!.entriesView[team],
+                                            highlightedNominator: widget.competition.highlightedNominator,
                                           ),
                                       ],
                                     ),
@@ -429,9 +430,11 @@ class RankCell extends StatelessWidget {
   const RankCell({
     super.key,
     required this.entry,
+    required this.highlightedNominator,
   });
 
   final ShortlistEntry? entry;
+  final String highlightedNominator;
 
   @override
   Widget build(BuildContext context) {
@@ -448,12 +451,9 @@ class RankCell extends StatelessWidget {
             ),
           ),
           if (entry != null && entry!.nominator.isNotEmpty)
-            Tooltip(
-              message: entry!.nominator,
-              child: Icon( // TODO: highlight if necessary
-                Symbols.people,
-                size: DefaultTextStyle.of(context).style.fontSize,
-              ),
+            NominatorIcon(
+              nominator: entry!.nominator,
+              highlightedNominator: highlightedNominator,
             ),
           if (entry != null && entry!.comment.isNotEmpty)
             Tooltip(

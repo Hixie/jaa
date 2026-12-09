@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'dart:math' as math;
+import 'dart:ui' show ColorSpace;
 
 enum Ruleset {
   rules2024,
@@ -66,3 +68,28 @@ const String eventHelp = 'Event On-Call Support # 603-206-2412';
 const String appHelp = 'App support is available on the "FTC JA Assistant" Slack, or by emailing ftc.jaa@gmail.com.';
 const String bullet = '•';
 const String autonominated = 'Autonominated';
+
+/// Returns [color] with its linear-light intensity scaled by [factor], in extended sRGB.
+/// A factor above 1.0 can give channel values above 1.0, which wide-gamut/HDR displays can show.
+Color _brightenLinear(Color color, double factor) {
+  final Color c = color.withValues(colorSpace: ColorSpace.extendedSRGB);
+  double toLinear(double v) {
+    final double a = v.abs();
+    final double l = a <= 0.04045 ? a / 12.92 : math.pow((a + 0.055) / 1.055, 2.4).toDouble();
+    return v < 0 ? -l : l;
+  }
+  double toEncoded(double l) {
+    final double a = l.abs();
+    final double v = a <= 0.0031308 ? a * 12.92 : 1.055 * math.pow(a, 1 / 2.4).toDouble() - 0.055;
+    return l < 0 ? -v : v;
+  }
+  return Color.from(
+    alpha: c.a,
+    red: toEncoded(toLinear(c.r) * factor),
+    green: toEncoded(toLinear(c.g) * factor),
+    blue: toEncoded(toLinear(c.b) * factor),
+    colorSpace: ColorSpace.extendedSRGB,
+  );
+}
+
+final Color hdrYellow = _brightenLinear(Colors.yellow, 1.5);

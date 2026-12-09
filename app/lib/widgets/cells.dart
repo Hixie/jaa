@@ -2,10 +2,47 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:material_symbols_icons/symbols.dart';
 
 import '../model/competition.dart';
 import '../utils/constants.dart';
 import 'widgets.dart';
+
+/// The "people" icon that shows who nominated a team, with the nominator in a tooltip.
+///
+/// Highlighted (black on yellow, like [TextEntryCell]) when [nominator] matches
+/// [highlightedNominator] (see [Competition.highlightedNominator]).
+class NominatorIcon extends StatelessWidget {
+  const NominatorIcon({
+    super.key,
+    required this.nominator,
+    required this.highlightedNominator,
+    this.color,
+    this.padding = EdgeInsets.zero,
+  });
+
+  final String nominator;
+  final String highlightedNominator;
+  final Color? color;
+  final EdgeInsetsGeometry padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool highlight = nominator == highlightedNominator;
+    Widget result = Icon(
+      Symbols.people,
+      size: DefaultTextStyle.of(context).style.fontSize,
+      color: highlight ? Colors.black : color,
+    );
+    if (highlight) {
+      result = ColoredBox(color: Colors.yellow, child: result);
+    }
+    return Tooltip(
+      message: nominator,
+      child: Padding(padding: padding, child: result),
+    );
+  }
+}
 
 class Cell extends StatelessWidget {
   const Cell(
@@ -275,7 +312,7 @@ class _TextEntryCellState extends State<TextEntryCell> {
       ),
     );
     if (widget.highlight) {
-      result = ColoredBox(color: Colors.yellow, child: result);
+      result = ColoredBox(color: hdrYellow, child: result);
     }
     return result;
   }

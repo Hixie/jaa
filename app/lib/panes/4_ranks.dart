@@ -321,13 +321,10 @@ class RankTables extends StatelessWidget {
                                   maximum: entries.length,
                                   icons: [
                                     if (entry.nominator.isNotEmpty && !includeNominatorColumn)
-                                      Tooltip(
-                                        message: entry.nominator,
-                                        child: Icon( // TODO: highlight if necessary
-                                          Symbols.people,
-                                          size: DefaultTextStyle.of(context).style.fontSize,
-                                          color: foregroundColor,
-                                        ),
+                                      NominatorIcon(
+                                        nominator: entry.nominator,
+                                        highlightedNominator: competition.highlightedNominator,
+                                        color: foregroundColor,
                                       ),
                                     if (entry.comment.isNotEmpty && !includeCommentsColumn)
                                       Tooltip(

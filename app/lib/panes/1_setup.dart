@@ -831,17 +831,30 @@ class _TeamEditorState extends State<TeamEditor> {
                 Expanded(
                   child: Text.rich(
                     TextSpan(
-                      text: '${award.spreadTheWealth != SpreadTheWealth.no ? '#${award.rank} ' : ''}'
-                          '${award.name}'
-                          '${entry.nominator.isEmpty ? '' : ' (nominated by ${entry.nominator})'}' // TODO: highlight if necessary
-                          '${entry.rank != null ? ' — rank ${entry.rank}' : ''}'
-                          '${award.needsPortfolio && !_team!.hasPortfolio ? ' (invalid nomination; award requires portfolio!)' : ''}'
-                          '${award.isInspire && _team!.inspireStatus == InspireStatus.ineligible
-                             ? switch (widget.competition.ruleset) {
-                                 Ruleset.rules2024 => ' (invalid nomination; team is not eligible for Inspire!)',
-                                 Ruleset.rules2025 => ' (team is not eligible to win Inspire)',
-                              } : ''}',
-                      children: [
+                      children: <InlineSpan>[
+                        TextSpan(
+                          text: '${award.spreadTheWealth != SpreadTheWealth.no ? '#${award.rank} ' : ''}'
+                              '${award.name}',
+                        ),
+                        if (entry.nominator.isNotEmpty) ...<InlineSpan>[
+                          const TextSpan(text: ' (nominated by '),
+                          TextSpan(
+                            text: entry.nominator,
+                            style: entry.nominator == widget.competition.highlightedNominator
+                                ? TextStyle(backgroundColor: hdrYellow, color: Colors.black)
+                                : null,
+                          ),
+                          const TextSpan(text: ')'),
+                        ],
+                        TextSpan(
+                          text: '${entry.rank != null ? ' — rank ${entry.rank}' : ''}'
+                              '${award.needsPortfolio && !_team!.hasPortfolio ? ' (invalid nomination; award requires portfolio!)' : ''}'
+                              '${award.isInspire && _team!.inspireStatus == InspireStatus.ineligible
+                                 ? switch (widget.competition.ruleset) {
+                                     Ruleset.rules2024 => ' (invalid nomination; team is not eligible for Inspire!)',
+                                     Ruleset.rules2025 => ' (team is not eligible to win Inspire)',
+                                  } : ''}',
+                        ),
                         if (entry.comment.isNotEmpty) TextSpan(text: '\n${entry.comment}', style: italic),
                       ],
                     ),
